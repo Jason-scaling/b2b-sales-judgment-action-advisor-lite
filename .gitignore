@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Keep real customer archives and raw recordings out of git
+/cases/
+**/_local/

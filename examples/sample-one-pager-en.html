@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Page Sales Brief · Midwest Parts Co. · WMS price squeeze · Round 1</title>
+<style>  /* A4 compact layout */
+  @page { size: A4 portrait; margin: 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #eef1f4;
+    font-family: 'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;
+    color: #1c2530;
+    font-size: 9.6px;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .paper {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 16px auto;
+    padding: 10mm;
+    background: #fff;
+    box-shadow: 0 2px 18px rgba(20,40,60,.14);
+  }
+
+  .ph { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 4px; border-bottom: 1px solid #d8dee5; }
+  .pt { font-size: 9px; font-weight: 700; letter-spacing: 2px; color: #5b6b7b; }
+  .pm { font-size: 10.6px; font-weight: 600; color: #1c2a38; margin-top: 2px; }
+  .pd { font-size: 9px; color: #8a97a4; margin-top: 1px; }
+  .badge { font-size: 9.4px; font-weight: 700; color: #1b3f5e; background: #eaf1f8; border: 1px solid #c3d4e4; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+
+  .route { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; margin: 5px 0 0; padding: 3px 8px; background: #f4f7fa; border: 1px solid #dbe4ec; border-radius: 5px; font-size: 10.4px; font-weight: 600; color: #39506a; }
+  .route .rp { background: #1b3f5e; color: #fff; font-weight: 700; font-size: 9px; line-height: 1.5; padding: 0 5px; border-radius: 3px; letter-spacing: 1px; }
+  .route b { color: #17324a; font-weight: 700; font-size: 10.4px; }
+  .route i { font-style: normal; color: #9fb1c2; }
+  .route .sep { margin: 0 2px; color: #c9d4df; }
+  .lead { border-left: 3px solid #1b3f5e; background: #f6f9fc; border-radius: 0 4px 4px 0; padding: 3px 8px; font-size: 10.6px; font-weight: 600; line-height: 1.36; color: #14212e; }
+  .lead .lbl { display: inline-block; background: #1b3f5e; color: #fff; font-size: 8.8px; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 3px; margin-right: 5px; vertical-align: 1px; letter-spacing: 1px; }
+  .note { font-size: 9px; color: #7c8894; margin-top: 2px; padding-left: 8px; border-left: 3px solid #d9a441; }
+  .note b { color: #9a6b14; font-weight: 700; }
+
+  /* A4 compact layout */
+  .turn { padding: 3px 8px; background: #f4f7fa; border-left: 3px solid #1b3f5e; border-radius: 0 4px 4px 0; font-size: 10.4px; font-weight: 600; line-height: 1.36; color: #14212e; }
+  .turn b { color: #17324a; font-weight: 700; }
+  .turn .ef { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 3px; background: #e8eff6; color: #2c4a66; font-size: 9.2px; font-weight: 600; white-space: nowrap; }
+  .play { margin-top: 3px; }
+  .sh.mini { margin-bottom: 3px; }
+  .sh.mini .sn { width: 16px; height: 16px; background: #fff; color: #1b3f5e; border: 1.5px solid #1b3f5e; font-size: 9.4px; }
+  .sh.mini .stt { font-size: 10.4px; color: #39506a; letter-spacing: .5px; }
+  .sh.mini .hint { font-size: 9px; }
+
+  /* A4 compact layout */
+  .glance { border-left: 3px solid #1b3f5e; background: #f6f9fc; border-radius: 0 4px 4px 0; padding: 3px 8px; font-size: 10.4px; font-weight: 600; line-height: 1.4; color: #14212e; }
+  .gp { display: inline-block; font-size: 8.8px; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 3px; margin-right: 3px; letter-spacing: .5px; vertical-align: 1px; }
+  .gp.have { background: #e3edf6; color: #173a57; border: 1px solid #c3d4e4; }
+  .gp.miss { background: #fbeeee; color: #8a2c2c; border: 1px solid #ecd4d4; }
+  .gp.gap { background: #fbf3e2; color: #8a5a10; border: 1px solid #ecdcb8; }
+  .glance .sep { color: #9fb1c2; margin: 0 4px; font-weight: 400; }
+  .sec { padding-top: 5px; }
+  .sh { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; }
+  .sn { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; background: #1c2530; color: #fff; border-radius: 4px; font-size: 9px; font-weight: 700; flex: none; }
+  .stt { font-size: 10.6px; font-weight: 700; letter-spacing: .3px; }
+  .hint { margin-left: auto; font-size: 9px; color: #93a0ad; }
+  .sh.main .sn { background: #1b3f5e; }
+  .sh.main .stt { color: #173a57; font-size: 11.2px; }
+
+  .kl { display: inline-block; background: #1b3f5e; color: #fff; font-size: 8.8px; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 3px; margin-right: 5px; vertical-align: 1px; letter-spacing: .5px; }
+
+  .concl { border-left: 3px solid #1b3f5e; background: #f6f9fc; border-radius: 0 4px 4px 0; padding: 4px 9px; font-size: 11.6px; font-weight: 600; line-height: 1.44; color: #14212e; }
+  .concl.sm { font-size: 9.4px; padding: 3px 8px; }
+
+  .do { border: 1.5px solid #1b3f5e; border-radius: 7px; padding: 3px 5px 4px; background: #fff; box-shadow: 0 1px 0 rgba(27,63,94,.06); }
+  .goal { display: flex; align-items: baseline; background: #edf4fa; border-radius: 5px; padding: 2px 6px; font-size: 9.6px; line-height: 1.32; color: #173a57; margin-bottom: 4px; }
+  .goal b.t { color: #14212e; font-weight: 700; }
+  .goal .gap { display: inline-block; margin-left: 0; margin-right: 5px; padding: 0 4px; border-radius: 3px; background: #f3ead7; color: #8a5f13; font-size: 9.4px; font-weight: 600; white-space: nowrap; }
+  .play { display: flex; gap: 5px; align-items: baseline; background: #f2f5f8; border: 1px solid #d3dee8; border-radius: 5px; padding: 2px 6px; font-size: 9px; line-height: 1.3; color: #2c3c4c; }
+  .play .pl { flex: none; background: #1b3f5e; color: #fff; font-size: 8.8px; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 3px; letter-spacing: 1px; }
+  .play b { color: #17324a; font-weight: 700; }
+  .lay { display: flex; align-items: center; gap: 5px; margin: 4px 0 2px; font-size: 8.4px; color: #6b7987; }
+  .lay .ln { flex: none; background: #eaf1f8; color: #17324a; border: 1px solid #c9d8e5; border-radius: 3px; padding: 0 5px; font-weight: 700; letter-spacing: .5px; }
+  .lay .lh { font-weight: 400; color: #93a0ad; }
+  .lay::after { content: ""; flex: 1; height: 1px; background: #e2e8ee; }
+
+  .wx { border: 1.5px solid #17324a; border-radius: 6px; background: #fff; padding: 2px 6px 3px; }
+  .wx-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 2px; border-bottom: 1px dashed #c9d4df; margin-bottom: 2px; }
+  .wx-h b { font-size: 8.8px; font-weight: 700; color: #17324a; letter-spacing: .4px; }
+  .wx-h span { font-size: 8.4px; color: #8a97a4; }
+  .wx-lead { font-size: 10.2px; font-weight: 600; line-height: 1.36; color: #111a22; }
+  .qs { margin: 3px 0; }
+  .qs .q { display: flex; gap: 5px; font-size: 10.4px; font-weight: 500; line-height: 1.5; color: #16222e; }
+  .qs .q i { font-style: normal; flex: none; width: 15px; height: 15px; border-radius: 50%; background: #eaf1f8; color: #1b3f5e; font-size: 9px; font-weight: 700; text-align: center; line-height: 15px; margin-top: 3px; }
+  .attach { font-size: 8.4px; color: #7c8894; border-top: 1px dashed #d4dde6; padding-top: 2px; margin-top: 3px; }
+
+  .need2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 3px; }
+  .nd { border: 1px solid #d6dee6; border-left: 3px solid #1b3f5e; border-radius: 0 4px 4px 0; background: #fbfcfd; padding: 2px 6px; }
+  .nd b { display: block; font-size: 9.4px; font-weight: 700; color: #17324a; }
+  .nd span { font-size: 8.6px; color: #5d6b79; }
+
+  .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 3px; }
+  .br { border: 1px solid #dbe2e9; border-radius: 5px; overflow: hidden; background: #fff; }
+  .br .bh { font-size: 8.8px; font-weight: 700; padding: 1px 5px; color: #fff; background: #66788a; }
+  .br.in .bh { background: #2f6b4a; }
+  .br.hold .bh { background: #9a6b1e; }
+  .br.close .bh { background: #5d6d7e; }
+  .br .bh .land { float: right; background: rgba(255,255,255,.22); border-radius: 3px; padding: 0 4px; font-size: 8.6px; font-weight: 700; letter-spacing: .5px; }
+  .br .bx { padding: 2px 5px 3px; font-size: 9px; line-height: 1.32; color: #3a4856; }
+  .br .bx .say-mini { display: block; margin-top: 1px; padding: 1px 4px; background: #f3f5f8; border-left: 2px solid #9fb1c2; font-size: 9px; line-height: 1.32; color: #1c2a38; }
+  .br.in .bx .say-mini { border-left-color: #2f6b4a; }
+  .br.hold .bx .say-mini { border-left-color: #9a6b1e; }
+
+  .bk { display: flex; gap: 5px; font-size: 9px; line-height: 1.32; color: #3a4856; margin-top: 2px; padding-left: 6px; border-left: 2px dashed #b7c4d1; }
+  .bk b { flex: none; color: #17324a; font-weight: 700; }
+  .bk.q { border-left-style: solid; border-left-color: #1b3f5e; }
+
+  .dont { font-size: 9px; line-height: 1.32; margin-top: 3px; color: #8a2c2c; }
+  .dont b { font-weight: 700; margin-right: 5px; }
+  .stop { border: 1px solid #e3b6b6; background: #fdf6f6; border-left: 3px solid #a33232; border-radius: 0 4px 4px 0; padding: 3px 7px; font-size: 9px; line-height: 1.34; color: #4d3535; margin-top: 3px; }
+  .stop b { color: #8a2c2c; }
+
+  .may { margin-top: 3px; border: 1px solid #dbe2e9; border-radius: 5px; padding: 2px 7px; font-size: 9.2px; line-height: 1.35; color: #2b3845; }
+  .may .mr { padding: 1px 0; }
+  .may .mr + .mr { border-top: 1px dashed #e6ebf0; }
+  .may b { color: #17324a; }
+  .may .fork { display: inline; margin-left: 4px; padding: 0 4px; background: #fbf6e6; border-radius: 3px; font-size: 8.8px; line-height: 1.35; color: #7a5a12; }
+  .play .rsn { display: inline-block; margin-left: 3px; padding: 0 4px; border-radius: 3px; background: #fbf3e2; color: #8a5a10; font-size: 9px; font-weight: 600; white-space: nowrap; }
+
+  .weak { font-size: 9px; line-height: 1.36; margin-top: 3px; padding-left: 7px; border-left: 3px solid #d9a441; }
+  .weak b { color: #9a6b14; margin-right: 5px; }
+
+  .chg { border: 1px solid #dbe2e9; border-radius: 5px; margin-top: 3px; overflow: hidden; }
+  .chg-h { background: #f3f6f9; font-size: 8.4px; color: #6b7987; font-weight: 700; letter-spacing: .5px; padding: 1px 7px; border-bottom: 1px solid #e3e9ef; }
+  .chg-row { display: grid; grid-template-columns: 1fr 16px 1fr; align-items: center; font-size: 9px; line-height: 1.3; border-top: 1px solid #e9eef3; }
+  .chg-row:first-of-type { border-top: 0; }
+  .chg-row .fa, .chg-row .fb { padding: 1px 7px; }
+  .chg-row .fb { color: #17324a; background: #f6f9fc; font-weight: 600; }
+  .chg-row .ar { text-align: center; color: #9fb1c2; font-weight: 700; }
+
+  .want { font-size: 9px; line-height: 1.34; margin-top: 3px; padding-left: 7px; border-left: 3px solid #b7c4d1; }
+  .want b { color: #17324a; margin-right: 5px; }
+
+  .rcpt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3px; }
+  .rcpt .r { border: 1px solid #dbe2e9; border-radius: 4px; padding: 2px 5px; font-size: 8.6px; line-height: 1.32; background: #fbfcfd; color: #2b3845; }
+  .rcpt .r b { display: block; font-size: 8.4px; color: #17324a; }
+  .rcpt .r i { font-style: normal; color: #9aa6b2; }
+  .rcpt .r.subj { grid-column: 1 / -1; background: #fdf9ef; border-color: #e6d5ae; }
+  .rcpt .r.subj b { color: #8a5a10; }
+  .rcpt .r.subj em { font-style: normal; font-weight: 600; color: #5e4310; }
+  .loop { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; margin-top: 4px; padding: 3px 8px; background: #f1f6fb; border: 1px dashed #b9cddf; border-radius: 5px; font-size: 9.4px; line-height: 1.4; color: #3d5266; }
+  .loop .rf { background: #1b3f5e; color: #fff; font-weight: 700; font-size: 8.8px; line-height: 1.5; padding: 0 5px; border-radius: 3px; letter-spacing: .5px; }
+  .loop i { font-style: normal; color: #7fa0bb; font-weight: 700; }
+  .loop b { color: #173a57; font-weight: 700; }
+
+  .act { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 3px; padding: 2px 6px; background: #f6f9fc; border: 1px solid #d3dee8; border-radius: 5px; font-size: 9px; line-height: 1.3; color: #22313f; }
+  .act b { display: inline-block; background: #17324a; color: #fff; font-size: 8.8px; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 3px; margin-right: 5px; letter-spacing: .5px; vertical-align: 1px; }
+  .act i { font-style: normal; color: #1b3f5e; font-weight: 700; margin-right: 2px; }
+  .q1 { margin: 0 0 3px; padding: 1px 6px; border-left: 3px solid #b7791f; background: #fbf6e9; border-radius: 0 4px 4px 0; font-size: 9.6px; line-height: 1.3; color: #3c2f10; font-weight: 700; }
+  .q1 b { display: inline-block; background: #b7791f; color: #fff; font-size: 8.8px; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 3px; margin-right: 5px; vertical-align: 1px; }
+  .q1 span { font-weight: 500; color: #6b551b; font-size: 9px; }
+
+  @media print {
+    body { background: #fff; }
+    .paper { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+
+  /* A4 compact layout */
+  .sec.chg { border-left: 3px solid #d9a441; padding-left: 8px; }
+  .sec.chg .chgtag { display: inline-block; margin-left: 2px; font-size: 8.6px; font-weight: 700; color: #8a5a10; background: #fbf3e2; border: 1px solid #e6d5ae; border-radius: 3px; padding: 0 4px; line-height: 1.5; letter-spacing: .5px; vertical-align: 1px; }
+
+  /* A4 compact layout */
+  .pk { margin-top: 5px; padding: 4px 8px; background: #fdf6ec; border: 1px solid #e8d4b0; border-left: 3px solid #b7791f; border-radius: 0 4px 4px 0; font-size: 10px; line-height: 1.44; color: #4a3811; }
+  .pk b { display: inline-block; background: #b7791f; color: #fff; font-size: 8.8px; font-weight: 700; line-height: 1.5; padding: 0 5px; border-radius: 3px; margin-right: 5px; letter-spacing: 1px; vertical-align: 1px; }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="ph">
+    <div>
+      <div class="pt">ONE-PAGE SALES BRIEF</div>
+      <div class="pm">Midwest Parts Co. · Procurement Lead R. Liu · Warehouse Lead M. Zhang</div>
+      <div class="pd">Round 1 · 12-30</div>
+    </div>
+    <div class="badge">Confidence: Medium</div>
+  </div>
+  <div class="route"><span class="rp">READ</span><b>Read</b><i>→</i><b>1 Snapshot</b><i>→</i><b>2 Judgment</b><i class="sep">▸</i><span class="rp">DO</span><b>3 Strategy</b><i>→</i><b>4 Action</b><i>→</i><b>5 Feedback</b></div>
+  <section class="sec" style="padding-top:11px">
+    <div class="lead"><span class="lbl">Read</span>Scope-unmatched price squeeze: align what $38k buys before touching our $48k price.</div>
+    <div class="note"><b>Evidence limit</b>　$38k scope and buyer's signing authority unverified; year-end push is our pressure</div>
+  </section>
+  <section class="sec">
+    <div class="sh"><span class="sn">1</span><span class="stt">Snapshot</span><span class="hint">What we hold</span></div>
+    <div class="glance"><span class="gp have">Met</span>M. Zhang (site) · R. Liu (one call)<span class="sep">|</span><span class="gp miss">Unmet</span>final budget signer<span class="sep">|</span><span class="gp gap">Missing</span>$38k breakdown · approval chain</div>
+    <div class="want"><b>Ask line</b>Drop $48k to $38k → lands on "paperwork tomorrow" → missing rival scope list</div>
+  </section>
+  <section class="sec">
+    <div class="sh"><span class="sn">2</span><span class="stt">Judgment</span><span class="hint">Why we think so</span></div>
+    <div class="concl sm"><span class="kl">Key</span>A free $1k-$2k feeler discount only proves our price was padded; earn price room by aligning scope first.</div>
+    <div class="may">
+      <div class="mr"><b>Possibility 1 · Different scope</b>Modules or onboarding cut out　<span class="fork">Fork: list has gaps → bucket 1</span></div>
+      <div class="mr"><b>Possibility 2 · Anchor squeeze</b>Cheap number used as pressure anchor　<span class="fork">Fork: refuses list → bucket 2</span></div>
+    </div>
+    <div class="weak"><b>Least trusted line</b>“Drop to $38k and I start paperwork tomorrow” — signer and approval path unnamed.</div>
+    <div class="chg">
+      <div class="chg-h">What changes my mind</div>
+      <div class="chg-row"><div class="fa">Sends breakdown or agrees side-by-side scope table</div><div class="ar">→</div><div class="fb">Move to scoped conditional pricing</div></div>
+      <div class="chg-row"><div class="fa">Refuses breakdown and blocks decider contact</div><div class="ar">→</div><div class="fb">Treat as blind squeeze; cut investment</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sh"><span class="sn">3</span><span class="stt">Strategy</span><span class="hint">How hard to push, in what stance</span></div>
+    <div class="turn">Hold scope stance; trade terms only for terms. <span class="ef">Effort: Medium</span></div>
+    <div class="play"><span class="pl">Play</span><span><b>Pivotal move:</b> turn $38k into a list. <b>Play:</b> give scope sheet, ask for theirs. <b>Why he helps:</b> comparable table helps him justify vendor choice internally. <b>If blocked:</b> offer phased-module package, never bare total cut.</span></div>
+  </section>
+  <section class="sec">
+    <div class="sh main"><span class="sn">4</span><span class="stt">Action</span></div>
+    <div class="do">
+      <div class="goal"><span class="kl">Key</span><span><span class="gap">Gap to close: scope · decider · approval</span><b class="t">This move: get rival quote breakdown</b>.</span></div>
+
+      <div class="lay"><span class="ln">1 Do first</span><span class="lh">Internal line, external line</span></div>
+      <div class="act">
+        <div><b>Internal</b>Align boss today on floor: concessions swap for higher prepayment or faster acceptance</div>
+        <div><b>External</b>Call R. Liu today with our scope sheet, request rival breakdown by 12-31 EOD</div>
+      </div>
+
+      <div class="lay"><span class="ln">2 Key question · Q-A-Follow</span><span class="lh">Opener · how he answers · how to follow</span></div>
+      <div class="q1"><b>Key question</b>“What modules and services does that $38k quote cover?”</div>
+      <div class="wx">
+        <div class="wx-h"><b>Channel: phone call to R. Liu · Sample wording</b><span>12-30 · afternoon</span></div>
+        <div class="wx-lead">“R. Liu, I'm here to solve the price gap today. Ten grand is a big difference, so let's compare apples to apples. Here is our full scope list — modules, onboarding and year-one support. Could you share the configuration sheet behind their lower quote? I'll flag every line where we are genuinely high and take it straight back to my boss.”</div>
+        <div class="attach">Attach scope list only; never attach cost sheet or pre-emptive discount</div>
+      </div>
+
+      <div class="need2">
+        <div class="nd"><b>Bring back · one proof</b><span>Line-item scope or screenshot of rival quote</span></div>
+        <div class="nd"><b>Bring back · one person</b><span>Name of budget signer and approval step count</span></div>
+      </div>
+
+      <div class="lay"><span class="ln">How he answers · How to follow</span><span class="lh">Order by Advance / Stall / Drop</span></div>
+      <div class="branches">
+        <div class="br in">
+          <div class="bh">“Sure, I'll send it tomorrow”<span class="land">ADVANCE</span></div>
+          <div class="bx">Follow: book comparison review
+            <span class="say-mini">“Once I have it I'll build a one-page comparison and book twenty minutes to walk it through.”</span>
+          </div>
+        </div>
+        <div class="br hold">
+          <div class="bh">“No list — just cut price first”<span class="land">STALL</span></div>
+          <div class="bx">Follow: offer phased package instead
+            <span class="say-mini">“I can't cut a full bundle blind, but I can price core modules first and phase the rest.”</span>
+          </div>
+        </div>
+        <div class="br close">
+          <div class="bh">“Anything above $38k is dead”<span class="land">DROP</span></div>
+          <div class="bx">Follow: keep scope-phasing door open
+            <span class="say-mini">“Full bundle at that figure won't cover delivery; phase the scope and I'll re-price.”</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lay"><span class="ln">3 Pivot lines</span><span class="lh">When he twists the objection</span></div>
+      <div class="bk q"><b>“Theirs is full scope too”</b><span>“Send the module screenshot; any missing module we absorb at zero cost.”</span></div>
+      <div class="bk"><b>“Show goodwill with $2k off”</b><span>“I can move $2k if prepayment moves up or acceptance is signed inside thirty days.”</span></div>
+      <div class="bk q"><b>“Boss only accepts $38k”</b><span>“Bring the budget owner into a three-way call and I'll show both scope stacks live.”</span></div>
+
+      <div class="lay"><span class="ln">4 Boundaries</span></div>
+      <div class="dont"><b>Never</b>quote unapproved discounts · cut delivery scope silently to hit $38k · use M. Zhang as price messenger</div>
+      <div class="stop"><b>Stop this round (by 01-06 18:00)</b>　If still no breakdown and only bare-cut pressure by 01-06 18:00 → pause active chasing. Watch: breakdown or decider call offered → step up to comparison review; refuses all scope checks and demands same-day cut → close same day.</div>
+      <div class="stop"><b>Pause this deal (by 01-14)</b>　If still no signer decision and price stays below delivery cost floor → park this push; leave a module-phasing re-open trigger around mid-January.</div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sh"><span class="sn">5</span><span class="stt">Feedback</span><span class="hint">Internal log, plain words</span></div>
+    <div class="concl sm"><span class="kl">Key</span>Just tell me what happened; I will log it.</div>
+    <div class="rcpt">
+      <div class="r"><b>① What he did</b>Pending: call not made yet</div>
+      <div class="r"><b>② One exact quote</b>Pending: copy his exact words</div>
+      <div class="r"><b>③ Reply type</b>Pending: advance / stall / drop</div>
+      <div class="r"><b>④ What came back</b>None yet: breakdown & signer</div>
+      <div class="r"><b>⑤ Judgment shift</b>Baseline: scope gap vs anchor</div>
+      <div class="r"><b>⑥ Watch next</b>Check whether breakdown arrives</div>
+      <div class="r subj"><b>⑦ My gut feel (subjective)</b>None yet: log after call</div>
+    </div>
+    <div class="loop"><span class="rf">Loop</span><span>I fill this</span><i>→</i><b>next round edits changed blocks only</b><i>→</i><span>act again</span><i>→</i><b>compare with last round</b></div>
+  </section>
+
+</div>
+</body>
+</html>

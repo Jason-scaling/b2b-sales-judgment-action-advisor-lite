@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>示例 · 销售一页纸 · 汽车零部件加工厂 · 排产工单系统（第 4 轮）</title>
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #eef1f4;
+    font-family: 'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;
+    color: #1c2530;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .paper {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 10mm;
+    background: #fff;
+    box-shadow: 0 2px 18px rgba(20,40,60,.14);
+  }
+
+  .ph { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 7px; border-bottom: 1px solid #d8dee5; }
+  .pt { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #5b6b7b; }
+  .pm { font-size: 12.4px; font-weight: 600; color: #1c2a38; margin-top: 3px; }
+  .pd { font-size: 10.6px; color: #8a97a4; margin-top: 2px; }
+  .badge { font-size: 11px; font-weight: 700; color: #1b3f5e; background: #eaf1f8; border: 1px solid #c3d4e4; border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+
+  .route { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin: 10px 0 0; padding: 6px 11px; background: #f4f7fa; border: 1px solid #dbe4ec; border-radius: 6px; font-size: 13.2px; font-weight: 600; color: #39506a; }
+  .route .rp { background: #1b3f5e; color: #fff; font-weight: 700; font-size: 11.2px; line-height: 1.7; padding: 0 6px; border-radius: 3px; letter-spacing: 1px; }
+  .route b { color: #17324a; font-weight: 700; font-size: 13.2px; }
+  .route i { font-style: normal; color: #9fb1c2; }
+  .route .sep { margin: 0 3px; color: #c9d4df; }
+  .lead { border-left: 4px solid #1b3f5e; background: #f6f9fc; border-radius: 0 5px 5px 0; padding: 6px 12px; font-size: 15px; font-weight: 600; line-height: 1.56; color: #14212e; }
+  .lead .lbl { display: inline-block; background: #1b3f5e; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 3px; margin-right: 7px; vertical-align: 1.5px; letter-spacing: 1px; }
+  .note { font-size: 10.6px; color: #7c8894; margin-top: 4px; padding-left: 12px; border-left: 3px solid #d9a441; }
+  .note b { color: #9a6b14; font-weight: 700; }
+
+  /* 3 主张（小结块） */
+  .turn { padding: 6px 12px; background: #f4f7fa; border-left: 3px solid #1b3f5e; border-radius: 0 5px 5px 0; font-size: 14.2px; font-weight: 600; line-height: 1.56; color: #14212e; }
+  .turn b { color: #17324a; font-weight: 700; }
+  .turn .ef { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 3px; background: #e8eff6; color: #2c4a66; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .play { margin-top: 7px; }
+  .sh.mini { margin-bottom: 5px; }
+  .sh.mini .sn { width: 19px; height: 19px; background: #fff; color: #1b3f5e; border: 1.5px solid #1b3f5e; font-size: 11.4px; }
+  .sh.mini .stt { font-size: 13.2px; color: #39506a; letter-spacing: .5px; }
+  .sh.mini .hint { font-size: 10.2px; }
+
+  /* 1 看局：一句小结 + 三色标 */
+  .glance { border-left: 4px solid #1b3f5e; background: #f6f9fc; border-radius: 0 5px 5px 0; padding: 7px 12px; font-size: 14.2px; font-weight: 600; line-height: 1.82; color: #14212e; }
+  .gp { display: inline-block; font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 3px; margin-right: 4px; letter-spacing: .5px; vertical-align: 1.5px; }
+  .gp.have { background: #e3edf6; color: #173a57; border: 1px solid #c3d4e4; }
+  .gp.miss { background: #fbeeee; color: #8a2c2c; border: 1px solid #ecd4d4; }
+  .gp.gap { background: #fbf3e2; color: #8a5a10; border: 1px solid #ecdcb8; }
+  .glance .sep { color: #9fb1c2; margin: 0 5px; font-weight: 400; }
+  .sec { padding-top: 13px; }
+  .sh { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .sn { display: inline-flex; align-items: center; justify-content: center; width: 21px; height: 21px; background: #1c2530; color: #fff; border-radius: 5px; font-size: 12.5px; font-weight: 700; flex: none; }
+  .stt { font-size: 14.6px; font-weight: 700; letter-spacing: .3px; }
+  .hint { margin-left: auto; font-size: 10.4px; color: #93a0ad; }
+  .sh.main .sn { background: #1b3f5e; }
+  .sh.main .stt { color: #173a57; font-size: 15.6px; }
+
+  .kl { display: inline-block; background: #1b3f5e; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 3px; margin-right: 7px; vertical-align: 1.5px; letter-spacing: .5px; }
+
+  .concl { border-left: 4px solid #1b3f5e; background: #f6f9fc; border-radius: 0 5px 5px 0; padding: 7px 12px; font-size: 15.6px; font-weight: 600; line-height: 1.6; color: #14212e; }
+  .concl.sm { font-size: 13.8px; padding: 6px 12px; }
+
+  .do { border: 1.5px solid #1b3f5e; border-radius: 9px; padding: 10px 11px 11px; background: #fff; box-shadow: 0 1px 0 rgba(27,63,94,.06); }
+  .goal { display: flex; align-items: baseline; background: #edf4fa; border-radius: 6px; padding: 6px 11px; font-size: 13.4px; line-height: 1.55; color: #173a57; margin-bottom: 9px; }
+  .goal b.t { color: #14212e; font-weight: 700; }
+  .goal .gap { display: inline-block; margin-left: 0; margin-right: 6px; padding: 0 5px; border-radius: 3px; background: #f3ead7; color: #8a5f13; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .play { display: flex; gap: 8px; align-items: baseline; background: #f2f5f8; border: 1px solid #d3dee8; border-radius: 6px; padding: 6px 11px; font-size: 12.2px; line-height: 1.56; color: #2c3c4c; }
+  .play .pl { flex: none; background: #1b3f5e; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 3px; letter-spacing: 1px; }
+  .play b { color: #17324a; font-weight: 700; }
+  .lay { display: flex; align-items: center; gap: 7px; margin: 10px 0 5px; font-size: 10.4px; color: #6b7987; }
+  .lay .ln { flex: none; background: #eaf1f8; color: #17324a; border: 1px solid #c9d8e5; border-radius: 3px; padding: 1px 6px; font-weight: 700; letter-spacing: .5px; }
+  .lay .lh { font-weight: 400; color: #93a0ad; }
+  .lay::after { content: ""; flex: 1; height: 1px; background: #e2e8ee; }
+
+  .wx { border: 1.5px solid #17324a; border-radius: 9px; background: #fff; padding: 9px 14px 10px; }
+  .wx-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px dashed #c9d4df; margin-bottom: 7px; }
+  .wx-h b { font-size: 11.4px; font-weight: 700; color: #17324a; letter-spacing: .4px; }
+  .wx-h span { font-size: 10.2px; color: #8a97a4; }
+  .wx-lead { font-size: 14.6px; font-weight: 600; line-height: 1.62; color: #111a22; }
+  .qs { margin: 5px 0; }
+  .qs .q { display: flex; gap: 7px; font-size: 14.2px; font-weight: 500; line-height: 1.68; color: #16222e; }
+  .qs .q i { font-style: normal; flex: none; width: 17px; height: 17px; border-radius: 50%; background: #eaf1f8; color: #1b3f5e; font-size: 10.6px; font-weight: 700; text-align: center; line-height: 17px; margin-top: 4px; }
+  .attach { font-size: 10.6px; color: #7c8894; border-top: 1px dashed #d4dde6; padding-top: 5px; margin-top: 6px; }
+
+  .need2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+  .nd { border: 1px solid #d6dee6; border-left: 3px solid #1b3f5e; border-radius: 0 5px 5px 0; background: #fbfcfd; padding: 5px 10px; }
+  .nd b { display: block; font-size: 12.6px; font-weight: 700; color: #17324a; }
+  .nd span { font-size: 11px; color: #5d6b79; }
+
+  .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 9px; }
+  .br { border: 1px solid #dbe2e9; border-radius: 7px; overflow: hidden; background: #fff; }
+  .br .bh { font-size: 11px; font-weight: 700; padding: 4px 9px; color: #fff; background: #66788a; }
+  .br.in .bh { background: #2f6b4a; }
+  .br.hold .bh { background: #9a6b1e; }
+  .br.close .bh { background: #5d6d7e; }
+  .br .bh .land { float: right; background: rgba(255,255,255,.22); border-radius: 3px; padding: 0 5px; font-size: 9.6px; font-weight: 700; letter-spacing: .5px; }
+  .br .bx { padding: 5px 8px 7px; font-size: 11.2px; line-height: 1.48; color: #3a4856; }
+  .br .bx .say-mini { display: block; margin-top: 4px; padding: 4px 7px; background: #f3f5f8; border-left: 2px solid #9fb1c2; font-size: 11.4px; line-height: 1.55; color: #1c2a38; }
+  .br.in .bx .say-mini { border-left-color: #2f6b4a; }
+  .br.hold .bx .say-mini { border-left-color: #9a6b1e; }
+
+  .bk { display: flex; gap: 8px; font-size: 11.2px; line-height: 1.52; color: #3a4856; margin-top: 8px; padding-left: 9px; border-left: 2px dashed #b7c4d1; }
+  .bk b { flex: none; color: #17324a; font-weight: 700; }
+  .bk.q { border-left-style: solid; border-left-color: #1b3f5e; }
+
+  .dont { font-size: 11.4px; line-height: 1.5; margin-top: 7px; color: #8a2c2c; }
+  .dont b { font-weight: 700; margin-right: 6px; }
+  .stop { border: 1px solid #e3b6b6; background: #fdf6f6; border-left: 3px solid #a33232; border-radius: 0 5px 5px 0; padding: 6px 11px; font-size: 11.3px; line-height: 1.55; color: #4d3535; margin-top: 7px; }
+  .stop b { color: #8a2c2c; }
+
+  .may { margin-top: 8px; border: 1px solid #dbe2e9; border-radius: 6px; padding: 5px 11px; font-size: 11.6px; line-height: 1.55; color: #2b3845; }
+  .may .mr { padding: 2px 0; }
+  .may .mr + .mr { border-top: 1px dashed #e6ebf0; }
+  .may b { color: #17324a; }
+  .may .fork { display: block; margin-top: 2px; padding: 1px 6px; background: #fbf6e6; border-radius: 3px; font-size: 10.8px; line-height: 1.55; color: #7a5a12; }
+  .play .rsn { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 3px; background: #fbf3e2; color: #8a5a10; font-size: 10.6px; font-weight: 600; white-space: nowrap; }
+
+  .weak { font-size: 11.4px; line-height: 1.55; margin-top: 7px; padding-left: 10px; border-left: 3px solid #d9a441; }
+  .weak b { color: #9a6b14; margin-right: 6px; }
+
+  .chg { border: 1px solid #dbe2e9; border-radius: 6px; margin-top: 7px; overflow: hidden; }
+  .chg-h { background: #f3f6f9; font-size: 10.2px; color: #6b7987; font-weight: 700; letter-spacing: .5px; padding: 3px 11px; border-bottom: 1px solid #e3e9ef; }
+  .chg-row { display: grid; grid-template-columns: 1fr 20px 1fr; align-items: center; font-size: 11.4px; line-height: 1.45; border-top: 1px solid #e9eef3; }
+  .chg-row:first-of-type { border-top: 0; }
+  .chg-row .fa, .chg-row .fb { padding: 4px 11px; }
+  .chg-row .fb { color: #17324a; background: #f6f9fc; font-weight: 600; }
+  .chg-row .ar { text-align: center; color: #9fb1c2; font-weight: 700; }
+
+  .want { font-size: 11.4px; line-height: 1.55; margin-top: 7px; padding-left: 10px; border-left: 3px solid #b7c4d1; }
+  .want b { color: #17324a; margin-right: 6px; }
+
+  .rcpt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px; }
+  .rcpt .r { border: 1px solid #dbe2e9; border-radius: 5px; padding: 4px 9px; font-size: 11px; line-height: 1.46; background: #fbfcfd; color: #2b3845; }
+  .rcpt .r b { display: block; font-size: 10.2px; color: #17324a; }
+  .rcpt .r i { font-style: normal; color: #9aa6b2; }
+  .rcpt .r.subj { grid-column: 1 / -1; background: #fdf9ef; border-color: #e6d5ae; }
+  .rcpt .r.subj b { color: #8a5a10; }
+  .rcpt .r.subj em { font-style: normal; font-weight: 600; color: #5e4310; }
+  .loop { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; margin-top: 6px; padding: 5px 10px; background: #f1f6fb; border: 1px dashed #b9cddf; border-radius: 6px; font-size: 11px; line-height: 1.5; color: #3d5266; }
+  .loop .rf { background: #1b3f5e; color: #fff; font-weight: 700; font-size: 10px; line-height: 1.7; padding: 0 6px; border-radius: 3px; letter-spacing: .5px; }
+  .loop i { font-style: normal; color: #7fa0bb; font-weight: 700; }
+  .loop b { color: #173a57; font-weight: 700; }
+
+  .act { display: flex; flex-direction: column; gap: 4px; margin: 2px 0 6px; padding: 6px 10px; background: #f6f9fc; border: 1px solid #d3dee8; border-radius: 6px; font-size: 12.2px; line-height: 1.56; color: #22313f; }
+  .act b { display: inline-block; background: #17324a; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 3px; margin-right: 6px; letter-spacing: .5px; vertical-align: 1.5px; }
+  .act i { font-style: normal; color: #1b3f5e; font-weight: 700; margin-right: 3px; }
+  .q1 { margin: 0 0 7px; padding: 4px 11px; border-left: 3px solid #b7791f; background: #fbf6e9; border-radius: 0 5px 5px 0; font-size: 13.2px; line-height: 1.55; color: #3c2f10; font-weight: 700; }
+  .q1 b { display: inline-block; background: #b7791f; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 3px; margin-right: 6px; letter-spacing: .5px; vertical-align: 1.5px; }
+  .q1 span { font-weight: 500; color: #6b551b; font-size: 11px; }
+
+  @media print {
+    body { background: #fff; }
+    .paper { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+
+  /* 第 N 轮：改过的块左侧 3px 色边 + 块角「本轮改」 */
+  .sec.chg { border-left: 3px solid #d9a441; padding-left: 10px; }
+  .sec.chg .chgtag { display: inline-block; margin-left: 3px; font-size: 9.6px; font-weight: 700; color: #8a5a10; background: #fbf3e2; border: 1px solid #e6d5ae; border-radius: 3px; padding: 0 5px; line-height: 1.6; letter-spacing: .5px; vertical-align: 1px; }
+
+
+  /* 条件行：破局（这一场没成 / 连续原地 / 触停止线时挂第 4 块底部） */
+  .pk { margin-top: 8px; padding: 6px 11px; background: #fdf6ec; border: 1px solid #e8d4b0; border-left: 3px solid #b7791f; border-radius: 0 5px 5px 0; font-size: 11.6px; line-height: 1.56; color: #4a3811; }
+  .pk b { display: inline-block; background: #b7791f; color: #fff; font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 3px; margin-right: 7px; letter-spacing: 1px; vertical-align: 1.5px; }
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <div class="ph">
+    <div>
+      <div class="pt">销售一页纸</div>
+      <div class="pm">某汽车零部件加工厂 · 排产 / 工单系统 · 生产部 李主管</div>
+      <div class="pd">示例 · 第 4 轮 · 交易日 02-10 · 汽车零部件加工厂（虚构客户）</div>
+    </div>
+    <div class="badge">把握：中偏低</div>
+  </div>
+
+  <div class="route"><span class="rp">看</span><b>定调</b><i>→</i><b>1 一眼看局</b><i>→</i><b>2 分析判断</b><i class="sep">▸</i><span class="rp">做</span><b>3 打法策略</b><i>→</i><b>4 行动安排</b><i>→</i><b>5 回执</b></div>
+
+  
+  <section class="sec chg" style="padding-top:11px">
+    <div class="lead"><span class="lbl">定调</span><span class="chgtag">本轮改</span>倾向今年立项（同行单源，待验证）——疼有人认领；口从生产部换到副总＋项目办。</div>
+    <div class="note"><b>证据限制</b>　同行口述，无书面无第二人；李主管静默。</div>
+  </section>
+
+  
+  <section class="sec">
+    <div class="sh"><span class="sn">1</span><span class="stt">一眼看局</span><span class="hint">手上有什么</span></div>
+    <div class="glance"><span class="gp have">见</span>同行说：今年立项（分管副总抓 · 排产＋工单 · 在比几家）<span class="sep">｜</span><span class="gp miss">没见</span>分管副总 · 老班长 / 计划员（在生产部）<span class="sep">｜</span><span class="gp gap">缺</span>牵头人 · 范围 · 时间 · 对手</div>
+  </section>
+
+  
+  <section class="sec chg">
+    <div class="sh"><span class="sn">2</span><span class="stt">分析判断</span><span class="chgtag">本轮改</span><span class="hint">凭什么这么看</span></div>
+    <div class="concl sm"><span class="kl">关键</span>倾向今年立项——卡点从「没人认领」变「进名单」。</div>
+    <div class="may">
+      <div class="mr"><b>可能 1　真在摸需求</b>　能拿给上面看的，一页进得去。<span class="fork">分岔：给牵头人→归1</span></div>
+      <div class="mr"><b>可能 2　还在前期或已内定</b>　「比几家」也许只是比价。<span class="fork">分岔：只回了解→归2</span></div>
+    </div>
+
+
+    <div class="weak"><b>最不能信的一句</b>「正在摸需求、比几家」是二手话；「副总抓」≠ 会买。</div>
+
+    <div class="chg">
+      <div class="chg-h">什么情况改判</div>
+      <div class="chg-row"><div class="fa">确认牵头人</div><div class="ar">→</div><div class="fb">可进名单</div></div>
+      <div class="chg-row"><div class="fa">「还在了解」</div><div class="ar">→</div><div class="fb">退半档，不投方案</div></div>
+    </div>
+  </section>
+
+  
+  <section class="sec">
+    <div class="sh"><span class="sn">3</span><span class="stt">打法策略</span><span class="hint">按什么打法打、使多大劲</span></div>
+    <div class="turn">倾向立项、口换了——走项目口，先核再争汇报。<span class="ef">力气：一通电话＋一页，不排拜访</span></div>
+    <div class="play"><span class="pl">打法</span><span><b>关键一步：</b>让项目办认领这单——名字比一页重。<b>策略：</b>走项目口问牵头人，先核，给一页不给方案。<b>他凭什么帮：</b>给能拿给上面比的一页。<b>挡了怎么退：</b>只请指人，再退总机。<span class="rsn">离开理由：原口已关＋立项口在上面</span></span></div>
+  </section>
+
+  
+  <section class="sec chg">
+    <div class="sh main"><span class="sn">4</span><span class="stt">行动安排</span><span class="chgtag">本轮改</span></div>
+    <div class="do">
+      <div class="goal"><span class="kl">关键</span><span><span class="gap">离签还差：立项未核 · 没见决策人</span><b class="t">这一场：拿到牵头人的名字和入口</b>。</span></div>
+
+      <div class="lay"><span class="ln">① 先做</span><span class="lh">对内一行、对外一行</span></div>
+      <div class="act">
+        <div><b>对内</b>跟上级（销售总监）汇报这单到了副总 / 项目办，请他同行或引荐</div>
+        <div><b>对外</b>打总机转项目办 / 企管问牵头人、材料从哪递</div>
+      </div>
+
+      <div class="lay"><span class="ln">② 核心一问 · 问—答—接</span><span class="lh">怎么开口 · 他怎么答 · 怎么接</span></div>
+      <div class="q1"><b>核心一问</b>「今年这块谁牵头？」</div>
+      <div class="wx">
+        <div class="wx-h"><b>通道：电话 · 示范说法</b><span>来意 → 问 → 收口；自己组织也行</span></div>
+        <div class="wx-lead">「您好，打扰两分钟——我们做排产和工单。听说咱们厂今年把这块列进数字化计划了，想问下这事谁负责？我发一页材料，不占时间。」</div>
+        <div class="attach">不附方案、不报价；不提同行名。</div>
+      </div>
+
+      <div class="need2">
+        <div class="nd"><b>拿回 · 一个名字</b><span>项目牵头人 / 经办（姓 + 部门）　没名字进不了名单</span></div>
+        <div class="nd"><b>拿回 · 一个入口</b><span>邮箱 / 微信 / 约十分钟　递得进页</span></div>
+      </div>
+
+      <div class="lay"><span class="ln">他会怎么答 → 怎么接</span><span class="lh">三种答法，各归一个落点</span></div>
+      <div class="branches">
+        <div class="br in">
+          <div class="bh">他答「这块 ×主任 / 项目办管」<span class="land">进</span></div>
+          <div class="bx">接：要入口、约 10 分钟当面——
+            <span class="say-mini">「×主任说这块归您。一页放这儿，不是方案——几家并排看，这 5 问能先筛。」</span>
+          </div>
+        </div>
+        <div class="br hold">
+          <div class="bh">他答「不清楚 / 问生产部」<span class="land">卡</span></div>
+          <div class="bx">接：不辩，请指个人——
+            <span class="say-mini">「找过了——那您觉得该问谁？给个名字就行。」</span>
+          </div>
+        </div>
+        <div class="br close">
+          <div class="bh">他答「没这项目 / 不用联系」<span class="land">收</span></div>
+          <div class="bx">接：放，归档养着——
+            <span class="say-mini">「明白，不打扰。这页您留着，哪天要用找我。」</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lay"><span class="ln">③ 变招</span><span class="lh">他挡了、拐个弯，换这句</span></div>
+      <div class="bk q"><b>「你从哪听说的」</b><span>「行业里传的，别的不敢乱说——想确认该不该找您。」</span></div>
+      <div class="bk"><b>「先发方案/报价」</b><span>「几家并排看，先报容易报歪，先给一页范围，看完再谈。」（不报）</span></div>
+      <div class="bk q"><b>「我们走集采 / 招标」</b><span>「明白，不打扰采购——您告诉我按哪条流程登记，我照流程走。」</span></div>
+      <div class="lay"><span class="ln">④ 底线</span></div>
+      <div class="dont"><b>别做</b>别偷线：不从计划员要副总电话、不拿李主管挡路说事；不堵副总门；不拿同行话点李主管；没见牵头人不发方案、报价。</div>
+      <div class="stop"><b>本次停线（到 02-17 周二下班）</b>　这口只给两次（电话＋书面）；拿不到牵头人名字 / 入口，或听到「只是了解、今年不动」→ 停，留页归档。观察：给出牵头人名字或入口 → 当天约 10 分钟过一页；仍只让「按流程」→ 当天收。</div>
+      <div class="stop"><b>这个需求先停（到 03-15）</b>　到 02-17 仍无牵头人与口径 → 先停；留一条「立项或招标启动」再去找的由头。</div>
+    </div>
+  </section>
+
+  
+  <section class="sec">
+    <div class="sh"><span class="sn">5</span><span class="stt">回执</span><span class="hint">回来怎么说</span></div>
+    <div class="concl sm"><span class="kl">关键</span>照实说，我来整理；没动说「无」。</div>
+    <div class="rcpt">
+      <div class="r"><b>① 他做了什么</b>回了没 · 成/没成/没测到 · 离签近/没动/退</div>
+      <div class="r"><b>② 他原话</b>「<i>照抄</i>」</div>
+      <div class="r"><b>③ 他答了哪类</b>给名字 / 入口（进）· 说不清 / 推别处（卡）· 否了（收）</div>
+      <div class="r"><b>④ 带回了什么</b>数 / 人 / 钱 / 时间 / 立项（没给写无）</div>
+      <div class="r"><b>⑤ 判断变没变</b>哪条应验 / 哪条倒了</div>
+      <div class="r"><b>⑥ 下次看什么</b>哪件 · 何时</div>
+      <div class="r subj"><b>⑦ 我的现场感觉（主观）</b>哪句没底 / 把握升降，<em>只记感觉不进证据</em></div>
+    </div>
+    <div class="loop"><span class="rf">飞轮</span><span>我填这张</span><i>→</i><b>下一轮只改动的块</b><i>→</i><span>推进后再填</span><i>→</i><b>对照上轮</b></div>
+  </section>
+
+</div>
+</body>
+</html>
