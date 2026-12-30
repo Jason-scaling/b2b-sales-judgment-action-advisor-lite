@@ -30,10 +30,10 @@ Most sales advice fails between "sounds smart" and "what do I actually do at 9:0
 Clone or copy this folder into your skills directory (the folder containing `SKILL.md` is the skill root):
 
 ```bash
-git clone https://github.com/Jason-scaling/b2b-sales-advisor-lite.git
-cd b2b-sales-advisor-lite
-# place / symlink into your skills folder, e.g. ~/.claude/skills/b2b-sales-advisor
-ln -s "$(pwd)" ~/.claude/skills/b2b-sales-advisor
+git clone https://github.com/Jason-scaling/b2b-sales-judgment-action-advisor-lite.git
+cd b2b-sales-judgment-action-advisor-lite
+# place / symlink into your skills folder, e.g. ~/.claude/skills/b2b-sales-judgment-action-advisor
+ln -s "$(pwd)" ~/.claude/skills/b2b-sales-judgment-action-advisor
 ```
 
 ### WorkBuddy

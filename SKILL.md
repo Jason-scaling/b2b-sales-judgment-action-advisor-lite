@@ -1,5 +1,5 @@
 ---
-name: b2b-sales-advisor
+name: b2b-sales-judgment-action-advisor
 display_name: B2B Sales Judgment & Action Advisor (Lite)
 display_name_en: B2B Sales Judgment & Action Advisor (Lite Edition)
 description: "On-call B2B / B2G sales advisor: paste a client quote, chat log, meeting notes or a rough summary and get a fact-grounded competitive judgment plus a concrete next move, delivered as a structured one-page action sheet; iterate round by round on feedback until close or walk-away. Can also audit an existing one-pager for word budget and physical A4 single page without rewriting it. Triggers: one-line client situation, meeting/chat transcript, pasted feedback on last move, deal postmortem, or 'audit this one-pager'."
