@@ -51,7 +51,7 @@ ln -s "$(pwd)" ~/.claude/skills/b2b-sales-judgment-action-advisor
 ```
 SKILL.md                  # Self-contained English workflow & hard rules (start here)
 README.md                 # This file
-LICENSE.md                # Non-Commercial Source-Available license (commercial use needs a license)
+LICENSE.md                # Personal-Use Source-Available license (free for own sales work; resale needs a license)
 examples/
   sample-one-pager-en.html # Ready-to-open English sample (passes all layout gates)
   case1-*.md ...           # Chinese multi-round examples (reference)
