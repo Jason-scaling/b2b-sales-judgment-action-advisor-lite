@@ -1,4 +1,4 @@
-# Non-Commercial Source-Available License (1.0)
+# Personal-Use Source-Available License (1.1)
 
 Copyright (c) 2026 FDJ / Scaling. All rights reserved.
 
@@ -8,7 +8,7 @@ Version identifier: FDJ-SP-1.0.37-20261227-EN
 
 ## 1. Permissions granted (free of charge)
 
-You may, for **non-commercial purposes only** (personal study, skill evaluation, academic learning, non-commercial internal testing that does not serve commercial sales or client deliverables for pay):
+You may, free of charge, for **personal use only** (personal study, skill evaluation, academic learning, and applying the materials in your own day-to-day sales work on your own sales opportunities, provided you do not sell, repackage or commercially exploit the materials themselves):
 
 - view, download and read the materials in this repository;
 - make copies for personal backup and non-commercial evaluation;
@@ -31,7 +31,7 @@ Without prior written permission from the copyright holder, you may **not**:
 
 ## 4. Commercial licensing
 
-Commercial use of any kind is available only under a separate written commercial license from the copyright holder. Contact the copyright holder at **2202042203@qq.com** or via an issue on the official repository for commercial terms.
+Any commercial exploitation of the materials themselves — including the activities listed in Section 3 above — is available only under a separate written commercial license from the copyright holder. Contact the copyright holder at **2202042203@qq.com** or via an issue on the official repository for commercial terms.
 
 ## 5. No warranty
 

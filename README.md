@@ -1,4 +1,4 @@
-# Scaling · B2B Sales Judgment & Action Advisor (Lite)
+# B2B Sales Judgment & Action Advisor Skill (Lite)
 
 An on-call B2B sales advisor packaged as a standard `SKILL.md` skill: paste a client quote, chat log, meeting notes or a rough summary, and get a **fact-grounded competitive judgment plus a concrete next move** laid out on a **one-page action sheet** — then iterate on real buyer feedback round by round until **close or walk-away**.
 
@@ -76,7 +76,7 @@ kb/                       # 23 Chinese quick-reference cards + English index (RE
 
 ## License & commercial use
 
-Licensed under the **Non-Commercial Source-Available License** (`LICENSE.md`): free to read, learn and use for non-commercial purposes with attribution. **Commercial resale, repackaging into paid products, paid SaaS or commercial training materials, and use for training / fine-tuning / distilling commercial models require separate written permission.** For commercial licensing, feedback or questions, contact **2202042203@qq.com**.
+Licensed under the **Personal-Use Source-Available License** (`LICENSE.md`): free for personal study, evaluation, and use in **your own day-to-day sales work** with attribution. **Selling or reselling, repackaging into paid products / paid SaaS / commercial training materials, uploading to other marketplaces, and use for training / fine-tuning / distilling commercial models require separate written permission.** For commercial licensing, feedback or questions, contact **2202042203@qq.com**.
 
 (c) 2026 FDJ / Scaling. All rights reserved.
 
